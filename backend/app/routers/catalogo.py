@@ -382,7 +382,7 @@ def list_products(
     db: Session = Depends(get_db),
     _user: User = Depends(get_current_user),
 ):
-    query = db.query(Producto).filter(Producto.disponible.is_(True))
+    query = db.query(Producto)
     if categoria_id is not None:
         query = query.filter(Producto.categoria_id == categoria_id)
     if buscar:
